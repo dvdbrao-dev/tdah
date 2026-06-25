@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4A6B5D">
+<title>Una mirada honesta</title>
+<style>
+  /* ============================================================
+     PALETA — Salvia cálida sobre niebla clara.
+     Para reskin: cambia solo estos valores.
+     El ámbar (--accent) está reservado al panel de enmascaramiento.
+     ============================================================ */
+  :root{
+    --bg:#EFF1EC;
+    --bg-glow:#E4ECE6;
+    --surface:#FBFCFA;
+    --ink:#232A26;
+    --muted:#5E6862;
+    --primary:#4A6B5D;
+    --primary-2:#5D8071;
+    --primary-soft:#E4ECE6;
+    --accent:#BE7E37;
+    --accent-ink:#7C501C;
+    --accent-soft:#F8EFDE;
+    --line:#E1E4DD;
+    --ok:#3A7A5C;
+    --radius:16px;
+    --maxw:660px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 18px 50px -28px rgba(35,42,38,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(120% 60% at 50% -10%, var(--bg-glow) 0%, var(--bg) 55%);
+    background-attachment:fixed;min-height:100vh;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:40px 18px 72px}
+  section{animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);font-weight:700;margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.16;margin:0 0 14px;letter-spacing:-.015em}
+  .greet{font-family:var(--serif);font-size:1.15rem;color:var(--primary);font-style:italic;margin:0 0 4px}
+  .lede{color:var(--muted);font-size:1.04rem;margin:0 0 8px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:20px 0;box-shadow:var(--shadow)}
+  .note-personal{border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:18px 20px;margin:20px 0;font-family:var(--serif);font-style:italic;font-size:1.06rem;color:#5b421f}
+  .note-personal .from{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;color:var(--accent-ink);margin-top:8px;letter-spacing:.02em}
+  .disclaimer{border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:10px;padding:16px 18px;font-size:.92rem;color:#33433b;margin:20px 0}
+  .disclaimer strong{color:var(--ink)}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.84rem;margin-top:18px}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .btn{appearance:none;border:0;cursor:pointer;font-family:var(--sans);font-size:1rem;font-weight:600;border-radius:12px;padding:14px 24px;background:var(--primary);color:#fff;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease;box-shadow:0 10px 24px -14px var(--primary)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--line);box-shadow:none}
+  .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+  .btn:focus-visible,.opt:focus-visible,.chk:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+  .progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+  .progress > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--primary-2));width:0;transition:width .4s ease}
+  .progress-label{font-size:.8rem;color:var(--muted);margin:0 0 20px}
+  .qnum{font-family:var(--serif);color:var(--primary);font-size:.98rem;margin:0 0 6px}
+  .qtext{font-size:1.3rem;font-weight:600;margin:0 0 22px;line-height:1.32;letter-spacing:-.01em}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 16px;font-size:1rem;font-family:var(--sans);color:var(--ink);transition:border-color .12s,background .12s,transform .08s}
+  .opt:hover{border-color:var(--primary);transform:translateX(2px)}
+  .opt[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+  .opt .dot{width:19px;height:19px;border-radius:50%;border:2px solid var(--muted);flex:0 0 auto;transition:.12s}
+  .opt[aria-pressed="true"] .dot{border-color:var(--primary);background:var(--primary);box-shadow:inset 0 0 0 3.5px var(--surface)}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+  .chk{display:flex;align-items:flex-start;gap:13px;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:9px 0;font-size:.99rem;transition:border-color .12s,background .12s;text-align:left;width:100%;background:var(--surface);font-family:var(--sans);color:var(--ink);line-height:1.5}
+  .chk:hover{border-color:var(--accent)}
+  .chk[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .chk .box{width:21px;height:21px;border-radius:7px;border:2px solid var(--muted);flex:0 0 auto;margin-top:2px;display:grid;place-items:center;font-size:.8rem;color:#fff;transition:.12s}
+  .chk[aria-pressed="true"] .box{border-color:var(--accent);background:var(--accent)}
+  .result-head{font-family:var(--serif);font-size:1.55rem;margin:0 0 8px;line-height:1.2}
+  .score-pill{display:inline-block;font-weight:700;font-size:.84rem;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+  .pill-pos{background:#FBE9E6;color:#A6492F}
+  .pill-neg{background:#E6F1EA;color:var(--ok)}
+  .panel-mask{border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:22px;margin:20px 0;box-shadow:0 14px 38px -22px rgba(190,126,55,.7)}
+  .panel-mask h3{font-family:var(--serif);color:var(--accent-ink);margin:0 0 10px;font-size:1.2rem;line-height:1.25}
+  .next{margin:14px 0 0;padding-left:20px}
+  .next li{margin:8px 0}
+  .hide{display:none}
+  small.note{display:block;color:var(--muted);font-size:.82rem;margin-top:20px;line-height:1.5}
+
+  /* ---------- PUERTA DE ENTRADA ---------- */
+  #gate{min-height:100vh;display:grid;place-items:center;padding:24px;animation:rise .5s ease both}
+  .gate-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 30px;max-width:380px;width:100%;text-align:center}
+  .gate-lock{color:var(--primary);margin:0 auto 16px;width:34px;height:34px}
+  .gate-card h2{font-family:var(--serif);font-weight:600;margin:0 0 6px;font-size:1.4rem}
+  .gate-card p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .gate-card input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:1rem;font-family:var(--sans);margin-bottom:14px;background:#fff;color:var(--ink)}
+  .gate-card input:focus{outline:3px solid var(--primary);outline-offset:2px;border-color:var(--primary)}
+  .gate-card .btn{width:100%}
+  .gate-err{color:#A6492F!important;font-size:.88rem!important;margin:12px 0 0!important}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:480px){.wrap{padding:30px 16px 60px}h1{font-size:1.7rem}.qtext{font-size:1.14rem}.card{padding:22px}}
+</style>
+</head>
+<body>
+
+<!-- ===================== PUERTA ===================== -->
+<div id="gate">
+  <div class="gate-card">
+    <svg class="gate-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="10" width="16" height="11" rx="2.5"></rect>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+      <circle cx="12" cy="15.5" r="1.3"></circle>
+    </svg>
+    <h2>Página privada</h2>
+    <p>Introduce la contraseña para continuar.</p>
+    <input type="password" id="pass" autocomplete="off" autofocus aria-label="Contraseña" placeholder="Contraseña">
+    <button class="btn" id="enter" onclick="unlock()">Entrar</button>
+    <p class="note gate-err hide" id="err">Esa contraseña no es correcta.</p>
+  </div>
+</div>
+
+<!-- ===================== APP (oculta hasta desbloquear) ===================== -->
+<div class="wrap hide" id="app">
+
+  <section id="intro">
+    <p class="greet" id="greet"></p>
+    <p class="eyebrow">Una mirada honesta · no un diagnóstico</p>
+    <h1>Cómo has vivido tu atención, y todo lo que sostienes por dentro</h1>
+    <p class="lede">El TDAH en mujeres adultas se pasa por alto durante décadas, porque muchas aprenden a
+      compensarlo a base de esfuerzo y por fuera no se nota. Estas preguntas son para ti, sobre tu experiencia.
+      Tómate tu tiempo y responde con sinceridad: no hay respuestas buenas ni malas.</p>
+
+    <div class="note-personal hide" id="notaPersonal"></div>
+
+    <div class="disclaimer">
+      <strong>Qué es y qué no es esto.</strong> Es una herramienta de <em>orientación</em> para decidir si
+      vale la pena hablar con un profesional. No diagnostica nada. Y algo importante: si el resultado sale
+      "bajo", <strong>no descarta el TDAH</strong> — estos cribados se hicieron sobre todo con síntomas
+      masculinos y se les escapa la presentación más callada.
+    </div>
+
+    <div class="meta">
+      <span>◷ 3 minutos</span>
+      <span>● 6 preguntas + 6 experiencias</span>
+      <span>◌ Nada se guarda ni se envía</span>
+    </div>
+    <div class="nav" style="justify-content:flex-start">
+      <button class="btn" onclick="ir('quiz'); pintarPregunta()">Empezar cuando quieras</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="progress"><i id="bar"></i></div>
+    <p class="progress-label" id="plabel"></p>
+    <div class="card">
+      <p class="qnum" id="qnum"></p>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev" onclick="prev()">Atrás</button>
+        <button class="btn" id="next" onclick="next()" disabled>Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="signals" class="hide">
+    <p class="eyebrow" style="color:var(--accent-ink)">Lo que el test clásico no pregunta</p>
+    <h1 style="font-size:1.5rem">¿Te reconoces en alguna de estas?</h1>
+    <p class="lede">Estas frases <strong>no puntúan</strong> como el test, pero son las que mejor describen
+      el TDAH que más se pasa por alto en mujeres. Marca las que sientas tuyas.</p>
+    <div id="signalList"></div>
+    <div class="nav">
+      <button class="btn ghost" onclick="ir('quiz'); pintarPregunta()">Atrás</button>
+      <button class="btn" onclick="verResultado()">Ver mi orientación</button>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <p class="eyebrow">Tu orientación</p>
+    <div class="card">
+      <span class="score-pill" id="pill"></span>
+      <h2 class="result-head" id="rhead"></h2>
+      <p id="rbody" style="color:var(--muted)"></p>
+    </div>
+    <div class="panel-mask hide" id="maskPanel">
+      <h3>Justo este es el perfil que los tests se dejan fuera</h3>
+      <p id="maskText"></p>
+    </div>
+    <div class="card">
+      <strong>Si quieres dar un paso más</strong>
+      <ul class="next" id="nextSteps"></ul>
+      <small class="note">Las 6 primeras preguntas son del ASRS v1.1 (© New York University y R. C. Kessler),
+        usado aquí como autocribado personal. La traducción al español es de trabajo, no la validada.
+        Las "experiencias" no forman parte del test: son orientativas.</small>
+    </div>
+    <div class="nav" style="justify-content:flex-start">
+      <button class="btn ghost" onclick="reiniciar()">Empezar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURACION  —  cambia solo esto
+   ------------------------------------------------------------
+   PASS_HASH es el hash de la contrasena, NO la contrasena.
+   Contrasena temporal actual: esther2026
+   Para poner otra: abre la pagina anadiendo  #hash  al final de
+   la URL (p.ej. .../index.html#hash), escribe la nueva contrasena,
+   pulsa Generar y pega el resultado aqui en PASS_HASH.
+   ============================================================ */
+const CONFIG = {
+  NOMBRE: "Esther",
+  NOTA_PERSONAL: "",      // opcional: una linea tuya para ella en la entrada. Vacio = no aparece.
+  FIRMA: "",              // opcional: como firmas la nota, p.ej. "Con cari\u00f1o, David".
+  PASS_HASH: "20eg6tg1hp5"
+};
+const SEED = 7;
+
+/* Hash ligero (no criptografico): convierte la contrasena en una huella
+   para no guardarla en texto plano. Es una cortina, no una caja fuerte. */
+function huella(str){
+  let h1=0xdeadbeef^SEED, h2=0x41c6ce57^SEED;
+  for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507); h1^=Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507); h2^=Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
+}
+
+function unlock(){
+  const v=document.getElementById("pass").value;
+  if(huella(v)===CONFIG.PASS_HASH){
+    document.getElementById("gate").classList.add("hide");
+    document.getElementById("app").classList.remove("hide");
+    initIntro();
+    pintarPregunta();
+    ir("intro");
+  } else {
+    const card=document.querySelector(".gate-card");
+    document.getElementById("err").classList.remove("hide");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    document.getElementById("pass").select();
+  }
+}
+
+/* Generador de hash: URL terminada en #hash */
+function modoGenerador(){
+  document.getElementById("gate").innerHTML =
+    '<div class="gate-card">'+
+    '<h2>Generar contrase\u00f1a</h2>'+
+    '<p>Escribe la contrase\u00f1a que quieras y copia el resultado en CONFIG.PASS_HASH.</p>'+
+    '<input type="text" id="genIn" placeholder="nueva contrase\u00f1a">'+
+    '<button class="btn" onclick="generar()">Generar</button>'+
+    '<p class="note" id="genOut" style="margin-top:16px;word-break:break-all;font-weight:600;color:var(--ink)"></p>'+
+    '</div>';
+}
+function generar(){
+  const v=document.getElementById("genIn").value;
+  document.getElementById("genOut").textContent = v ? 'PASS_HASH: "'+huella(v)+'"' : "Escribe algo primero.";
+}
+
+/* ============================================================
+   ANCLA VALIDADA — ASRS v1.1, Parte A (6 items)
+   Escala: 0 Nunca · 1 Rara vez · 2 A veces · 3 A menudo · 4 Muy a menudo
+   umbral = valor minimo en casilla sombreada (1-3: "A veces"; 4-6: "A menudo")
+   Positivo = 4+ respuestas sombreadas.
+   ============================================================ */
+const ESCALA = ["Nunca","Rara vez","A veces","A menudo","Muy a menudo"];
+const ITEMS = [
+  {n:1, umbral:2, texto:"\u00bfCon qu\u00e9 frecuencia te cuesta rematar los \u00faltimos detalles de algo, una vez hecha la parte dif\u00edcil?"},
+  {n:2, umbral:2, texto:"\u00bfCon qu\u00e9 frecuencia te cuesta ordenar las cosas cuando tienes que hacer una tarea que requiere organizaci\u00f3n?"},
+  {n:3, umbral:2, texto:"\u00bfCon qu\u00e9 frecuencia te cuesta recordar citas u obligaciones?"},
+  {n:4, umbral:3, texto:"Cuando algo exige pensar mucho, \u00bfcon qu\u00e9 frecuencia lo evitas o retrasas su inicio?"},
+  {n:5, umbral:3, texto:"\u00bfCon qu\u00e9 frecuencia te mueves o no paras quieta las manos o los pies al tener que estar sentada mucho rato?"},
+  {n:6, umbral:3, texto:"\u00bfCon qu\u00e9 frecuencia te sientes demasiado activa y empujada a hacer cosas, como movida por un motor?"}
+];
+const SENALES = [
+  "Por fuera mantengo el tipo, pero por dentro voy con una sensaci\u00f3n constante de ir desbordada o de que se me va a caer todo.",
+  "Pierdo el hilo, dejo cosas a medias o cometo despistes \u00abtontos\u00bb que no encajan con lo capaz que soy.",
+  "Me agoto por el esfuerzo de mantenerlo todo bajo control: listas, alarmas, rutinas r\u00edgidas para que no se note.",
+  "Las emociones me golpean fuerte y r\u00e1pido; un comentario o un rechazo me afectan m\u00e1s de lo que \u00abdeber\u00eda\u00bb.",
+  "De joven me dijeron cosas como \u00abdespistada\u00bb, \u00abvaga\u00bb, \u00abdemasiado sensible\u00bb o \u00abpodr\u00edas dar m\u00e1s de ti\u00bb.",
+  "Desde hace un tiempo me cuesta m\u00e1s que antes concentrarme o tener la cabeza organizada."
+];
+
+let idx = 0;
+const respuestas = new Array(ITEMS.length).fill(null);
+const senales = new Array(SENALES.length).fill(false);
+
+function initIntro(){
+  const nombre=(CONFIG.NOMBRE||"").trim();
+  document.getElementById("greet").textContent = nombre ? "Para "+nombre : "Para ti";
+  const nota=(CONFIG.NOTA_PERSONAL||"").trim();
+  if(nota){
+    const el=document.getElementById("notaPersonal");
+    el.classList.remove("hide");
+    el.innerHTML='\u201c'+nota+'\u201d'+(CONFIG.FIRMA?'<span class="from">'+CONFIG.FIRMA+'</span>':'');
+  }
+}
+
+function ir(id){
+  for(const s of document.querySelectorAll("#app section")) s.classList.add("hide");
+  const el=document.getElementById(id);
+  el.classList.remove("hide");
+  el.style.animation="none"; void el.offsetWidth; el.style.animation="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function pintarPregunta(){
+  const it=ITEMS[idx];
+  document.getElementById("qnum").textContent="Pregunta "+(idx+1)+" de "+ITEMS.length;
+  document.getElementById("qtext").textContent=it.texto;
+  document.getElementById("bar").style.width=(idx/(ITEMS.length+1))*100+"%";
+  document.getElementById("plabel").textContent="Pensando en c\u00f3mo te has sentido en los \u00faltimos 6 meses.";
+  const cont=document.getElementById("opts"); cont.innerHTML="";
+  ESCALA.forEach((label,val)=>{
+    const b=document.createElement("button"); b.className="opt"; b.type="button";
+    b.setAttribute("aria-pressed", respuestas[idx]===val?"true":"false");
+    b.innerHTML='<span class="dot"></span><span>'+label+'</span>';
+    b.onclick=()=>{ respuestas[idx]=val; pintarPregunta(); document.getElementById("next").disabled=false; };
+    cont.appendChild(b);
+  });
+  document.getElementById("prev").style.visibility=idx===0?"hidden":"visible";
+  document.getElementById("next").disabled=respuestas[idx]===null;
+  document.getElementById("next").textContent=idx===ITEMS.length-1?"Continuar":"Siguiente";
+}
+function next(){
+  if(respuestas[idx]===null) return;
+  if(idx<ITEMS.length-1){ idx++; pintarPregunta(); }
+  else { document.getElementById("bar").style.width=(ITEMS.length/(ITEMS.length+1))*100+"%"; ir("signals"); pintarSenales(); }
+}
+function prev(){ if(idx>0){ idx--; pintarPregunta(); } }
+
+function pintarSenales(){
+  const cont=document.getElementById("signalList"); cont.innerHTML="";
+  SENALES.forEach((txt,i)=>{
+    const b=document.createElement("button"); b.className="chk"; b.type="button";
+    b.setAttribute("aria-pressed", senales[i]?"true":"false");
+    b.innerHTML='<span class="box">'+(senales[i]?"\u2713":"")+'</span><span>'+txt+'</span>';
+    b.onclick=()=>{ senales[i]=!senales[i]; pintarSenales(); };
+    cont.appendChild(b);
+  });
+}
+
+function calcular(){
+  let sombreadas=0;
+  ITEMS.forEach((it,i)=>{ if(respuestas[i]!==null && respuestas[i]>=it.umbral) sombreadas++; });
+  return {sombreadas, positivo: sombreadas>=4, nSenales: senales.filter(Boolean).length};
+}
+
+function verResultado(){
+  const {sombreadas, positivo, nSenales}=calcular();
+  const pill=document.getElementById("pill");
+  const head=document.getElementById("rhead");
+  const body=document.getElementById("rbody");
+  const mask=document.getElementById("maskPanel");
+  const maskTxt=document.getElementById("maskText");
+  const steps=document.getElementById("nextSteps");
+
+  if(positivo){
+    pill.className="score-pill pill-pos";
+    pill.textContent=sombreadas+" de 6 \u00b7 cribado positivo";
+    head.textContent="Tus respuestas encajan con un patr\u00f3n de TDAH";
+    body.textContent="Esto no dice que tengas TDAH; dice que tus s\u00edntomas aparecen con una frecuencia que suele justificar una evaluaci\u00f3n con un profesional. Y tiene m\u00e1s peso a\u00fan porque has alcanzado el umbral en un test que, con las mujeres, tiende a quedarse corto.";
+    mask.classList.add("hide");
+  } else {
+    pill.className="score-pill pill-neg";
+    pill.textContent=sombreadas+" de 6 \u00b7 por debajo del umbral";
+    head.textContent="El test no llega al umbral, y eso no zanja nada";
+    body.textContent="Este cribado detecta bien el TDAH evidente, pero se le escapa cuando es callado o muy compensado. Un resultado bajo no descarta el TDAH, sobre todo en mujeres.";
+    if(nSenales>=3){
+      mask.classList.remove("hide");
+      maskTxt.innerHTML="Te has reconocido en <strong>"+nSenales+" de 6 experiencias</strong> que describen precisamente el TDAH que m\u00e1s se pasa por alto en mujeres: el que va por dentro, el que se sostiene a base de esfuerzo hasta agotarse. Que el test salga bajo y aun as\u00ed te reconozcas aqu\u00ed no es contradictorio: es el patr\u00f3n cl\u00e1sico de un diagn\u00f3stico que llega tarde. Esto s\u00ed merece una conversaci\u00f3n con alguien que sepa mirar m\u00e1s all\u00e1 de la casilla.";
+    } else { mask.classList.add("hide"); }
+  }
+
+  const pasos=[];
+  if(positivo || nSenales>=3){
+    pasos.push("Busca un profesional (psiquiatra o psic\u00f3logo/a) con experiencia en TDAH adulto en mujeres; no todos lo tienen.");
+    pasos.push("Anota ejemplos concretos: d\u00f3nde compensas, qu\u00e9 dejas a medias, qu\u00e9 te costaba ya de ni\u00f1a o adolescente.");
+    pasos.push("Cuenta tambi\u00e9n el desgaste emocional: la ansiedad o el baj\u00f3n pueden estar tapando el TDAH, no sustituy\u00e9ndolo.");
+    pasos.push("Si te apetece, comparte esto con alguien de confianza y dad el paso juntos.");
+  } else {
+    pasos.push("Si algo de esto te afecta en el d\u00eda a d\u00eda, com\u00e9ntalo con tu m\u00e9dico/a aunque el cribado salga bajo.");
+    pasos.push("Guarda esto como un punto de partida para hablarlo, no como una conclusi\u00f3n cerrada.");
+  }
+  steps.innerHTML="";
+  pasos.forEach(p=>{ const li=document.createElement("li"); li.textContent=p; steps.appendChild(li); });
+
+  document.getElementById("bar").style.width="100%";
+  ir("result");
+}
+
+function reiniciar(){ idx=0; respuestas.fill(null); senales.fill(false); ir("intro"); }
+
+/* Arranque: modo generador o puerta normal */
+if(location.hash==="#hash"){ modoGenerador(); }
+else {
+  const p=document.getElementById("pass");
+  p.addEventListener("keydown", e=>{ if(e.key==="Enter") unlock(); });
+  p.focus();
+}
+</script>
+</body>
+</html>
