@@ -98,6 +98,8 @@
   .gate-card input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:1rem;font-family:var(--sans);margin-bottom:14px;background:#fff;color:var(--ink)}
   .gate-card input:focus{outline:3px solid var(--primary);outline-offset:2px;border-color:var(--primary)}
   .gate-card .btn{width:100%}
+  .reveal{appearance:none;background:none;border:0;color:var(--muted);font-family:var(--sans);font-size:.82rem;cursor:pointer;padding:0;margin:-4px 0 16px;text-decoration:underline}
+  .reveal:hover{color:var(--primary)}
   .gate-err{color:#A6492F!important;font-size:.88rem!important;margin:12px 0 0!important}
   .shake{animation:shake .4s}
   @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -118,7 +120,8 @@
     </svg>
     <h2>Página privada</h2>
     <p>Introduce la contraseña para continuar.</p>
-    <input type="password" id="pass" autocomplete="off" autofocus aria-label="Contraseña" placeholder="Contraseña">
+    <input type="password" id="pass" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" autofocus aria-label="Contraseña" placeholder="Contraseña">
+    <button type="button" class="reveal" id="reveal" onclick="verPass()" aria-label="Mostrar u ocultar la contraseña">Ver contraseña</button>
     <button class="btn" id="enter" onclick="unlock()">Entrar</button>
     <p class="note gate-err hide" id="err">Esa contraseña no es correcta.</p>
   </div>
@@ -233,8 +236,19 @@ function huella(str){
   return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
 }
 
+/* Normaliza para que mayusculas y espacios no importen */
+function norm(s){ return (s||"").trim().toLowerCase(); }
+
+function verPass(){
+  const inp=document.getElementById("pass");
+  const btn=document.getElementById("reveal");
+  if(inp.type==="password"){ inp.type="text"; btn.textContent="Ocultar contrase\u00f1a"; }
+  else { inp.type="password"; btn.textContent="Ver contrase\u00f1a"; }
+  inp.focus();
+}
+
 function unlock(){
-  const v=document.getElementById("pass").value;
+  const v=norm(document.getElementById("pass").value);
   if(huella(v)===CONFIG.PASS_HASH){
     document.getElementById("gate").classList.add("hide");
     document.getElementById("app").classList.remove("hide");
@@ -261,7 +275,7 @@ function modoGenerador(){
     '</div>';
 }
 function generar(){
-  const v=document.getElementById("genIn").value;
+  const v=norm(document.getElementById("genIn").value);
   document.getElementById("genOut").textContent = v ? 'PASS_HASH: "'+huella(v)+'"' : "Escribe algo primero.";
 }
 
